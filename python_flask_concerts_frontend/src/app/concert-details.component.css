@@ -1,0 +1,45 @@
+.details-page { max-width: 1100px; min-height: 70vh; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; color: #211f2c; }
+.back-link { display: inline-block; margin-bottom: 1.2rem; color: #6e55aa; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.show-hero { padding: clamp(2rem, 6vw, 4rem); border-radius: 14px; background: #f0e9fa; }
+.eyebrow { margin: 0 0 .6rem; color: #6b5b90; font-size: .75rem; font-weight: 700; letter-spacing: .13em; }
+.show-hero h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; }
+.show-artist { margin: .7rem 0 1.5rem; color: #615d70; font-size: 1.2rem; }
+.show-facts { display: flex; flex-wrap: wrap; gap: .6rem; }
+.show-facts span { padding: .5rem .7rem; border: 1px solid #dcd1ef; border-radius: 6px; background: #fff; font-size: .85rem; }
+.details-layout { display: grid; grid-template-columns: 1fr minmax(320px, .9fr); gap: 2rem; align-items: start; padding-top: 2rem; }
+.about-show { padding: 1rem 0; }
+.about-show h2 { margin: 0 0 .8rem; font-size: 1.8rem; }
+.about-show > p:not(.eyebrow) { color: #615d70; line-height: 1.7; }
+.booking-card { padding: 1.4rem; border: 1px solid #e8e4ef; border-radius: 12px; background: #fff; }
+.booking-card h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+form { display: grid; gap: .9rem; }
+label { display: grid; gap: .35rem; color: #383544; font-size: .85rem; font-weight: 700; }
+input, select, textarea { width: 100%; min-height: 2.7rem; padding: .65rem .7rem; border: 1px solid #dcd8e4; border-radius: 6px; background: #fff; color: #211f2c; font: inherit; font-weight: 400; }
+textarea { resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.hint { color: #858091; font-size: .75rem; font-weight: 400; }
+button { min-height: 2.9rem; border: 0; border-radius: 6px; background: #7450c8; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+.booking-total { display: flex; justify-content: space-between; margin: .2rem 0 0; color: #615d70; }
+.booking-total strong { color: #211f2c; font-size: 1.1rem; }
+.comments-card { margin-top: 2rem; padding: 1.4rem; border: 1px solid #e8e4ef; border-radius: 12px; background: #fff; }
+.comments-card h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+.comment-form { max-width: 700px; }
+.comment-list { margin-top: 1.2rem; }
+.comment { padding: .9rem 0; border-top: 1px solid #efedf2; }
+.comment > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; }
+.comment time { color: #858091; font-size: .78rem; }
+.comment p { margin: .5rem 0 0; color: #514d60; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.notice { padding: .75rem; border-radius: 6px; font-size: .9rem; }
+.notice.success { background: #eaf5ec; color: #315d39; }
+.notice.error { background: #fff0ec; color: #a12622; }
+.state-message { padding: 3rem 1rem; color: #615d70; text-align: center; }
+
+@media (max-width: 760px) {
+  .details-layout { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,24 @@
+<main class="result-page">
+  <section class="result-card">
+    @if (result === 'loading') {
+      <p class="eyebrow">PAYMENT</p>
+      <h1>Confirming your payment…</h1>
+      <p>Please wait while we verify your reservation with Stripe.</p>
+    } @else if (result === 'paid') {
+      <p class="eyebrow">PAYMENT COMPLETE</p>
+      <h1>Your tickets are reserved.</h1>
+      <p>
+        Reservation #{{ reservation?.id }} for {{ reservation?.quantity }} ticket(s) is confirmed.
+      </p>
+    } @else if (result === 'cancelled') {
+      <p class="eyebrow">PAYMENT NOT COMPLETED</p>
+      <h1>Your checkout was cancelled.</h1>
+      <p>No paid reservation was created. You can return to the concert page and try again.</p>
+    } @else {
+      <p class="eyebrow">PAYMENT STATUS</p>
+      <h1>We could not confirm your payment.</h1>
+      <p role="alert">{{ error }}</p>
+    }
+    <a routerLink="/">Back to concerts</a>
+  </section>
+</main>

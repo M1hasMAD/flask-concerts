@@ -1,0 +1,41 @@
+.concerts-page { color: #211f2c; }
+.concert-hero { padding: clamp(4rem, 10vw, 8rem) 1.5rem; background: #f0e9fa; text-align: center; }
+.eyebrow { margin: 0 0 .7rem; color: #6b5b90; font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+.concert-hero h1 { margin: 0; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .96; letter-spacing: -.06em; }
+.concert-hero h1 span { color: #8d5be8; }
+.concert-hero > p:not(.eyebrow) { margin: 1.25rem 0 1.8rem; color: #615d70; font-size: 1.05rem; }
+.hero-button { display: inline-block; padding: .85rem 1.3rem; border-radius: 6px; background: #7450c8; color: white; font-weight: 700; text-decoration: none; }
+.concert-list { max-width: 1120px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 1.5rem; }
+.section-heading h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.show-count { padding: .45rem .7rem; border-radius: 99px; background: #f0e9fa; color: #6b5b90; font-size: .85rem; }
+.search-field { display: grid; max-width: 520px; gap: .4rem; margin: 0 0 1.5rem; color: #514d60; font-size: .85rem; font-weight: 700; }
+.search-field input { min-height: 2.8rem; padding: .65rem .8rem; border: 1px solid #dcd8e4; border-radius: 6px; font: inherit; font-weight: 400; }
+.concert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.concert-card { overflow: hidden; border: 1px solid #e8e4ef; border-radius: 12px; background: white; }
+.concert-art { position: relative; display: flex; min-height: 180px; align-items: end; justify-content: space-between; overflow: hidden; padding: 1rem; color: white; }
+.concert-art::before, .concert-art::after { position: absolute; width: 180px; height: 180px; border: 1px solid #ffffff50; border-radius: 50%; content: ''; }
+.concert-art::before { top: -90px; right: 12%; }
+.concert-art::after { top: -68px; right: 18%; width: 150px; height: 150px; }
+.concert-art.coral { background: linear-gradient(135deg, #ed765f, #a64872); }
+.concert-art.violet { background: linear-gradient(135deg, #8066e9, #394a9d); }
+.art-label, .art-number, .art-note { position: relative; z-index: 1; }
+.art-label { padding: .35rem .55rem; border: 1px solid #ffffff80; border-radius: 99px; font-size: .72rem; }
+.art-number { color: #ffffffbd; font-size: .75rem; letter-spacing: .12em; }
+.art-note { position: absolute; top: 1.5rem; right: 1.4rem; color: #ffffffd9; font-size: 5rem; line-height: 1; }
+.concert-copy { padding: 1.1rem 1.2rem 1.2rem; }
+.concert-date { margin: 0 0 .55rem; color: #7655bf; font-size: .77rem; font-weight: 700; }
+.concert-copy h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+.artist { margin: 0 0 .5rem; color: #514d60; }
+.venue { margin: 0; color: #858091; font-size: .85rem; }
+.like-button { margin-top: .8rem; padding: .35rem .55rem; border: 1px solid #ddd4ef; border-radius: 99px; background: white; color: #7450c8; font: inherit; font-size: .8rem; cursor: pointer; }
+.like-button.liked { border-color: #edcad6; background: #fff3f6; color: #b6385c; }
+.like-button:disabled { cursor: wait; opacity: .65; }
+.card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #efedf2; }
+.card-bottom strong { color: #211f2c; }
+.card-bottom strong span { color: #858091; font-size: .8rem; font-weight: 400; }
+.card-bottom a { color: #7450c8; font-weight: 700; text-decoration: none; }
+.card-bottom a:hover { text-decoration: underline; }
+.state-message { padding: 3rem 1rem; color: #615d70; text-align: center; }
+.state-message.error { color: #a12622; }
+.scroll-sentinel { height: 1px; }

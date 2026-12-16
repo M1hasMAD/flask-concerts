@@ -1,0 +1,178 @@
+<main class="admin-page">
+  <header class="page-heading">
+    <p class="eyebrow">EVENT OPERATIONS</p>
+    <h1>Concerts & reservations</h1>
+    <p>Manage upcoming shows and the tickets booked for each one.</p>
+  </header>
+
+  @if (message) {
+    <p class="notice success" role="status">{{ message }}</p>
+  }
+  @if (error) {
+    <p class="notice error" role="alert">{{ error }}</p>
+  }
+
+  <section class="admin-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">THE LINEUP</p>
+        <h2>Concerts <span>{{ concerts.length }}</span></h2>
+      </div>
+    </div>
+    <div class="concert-list">
+      @for (concert of concerts; track concert.id) {
+        <article class="concert-row">
+          <div class="event-mark" aria-hidden="true">♫</div>
+          <div class="row-copy">
+            <span class="row-meta">{{ concert.eventDate | date: 'MMM d, y · h:mm a' }} · {{ concert.genre }}</span>
+            <h3>{{ concert.title }}</h3>
+            <p>{{ concert.artist }} · {{ concert.venue }} · {{ concert.price | currency }}</p>
+          </div>
+          <div class="row-actions">
+            <a class="text-button" [routerLink]="['/admin/concerts', concert.id, 'reservations']">View reservations</a>
+            <button type="button" class="text-button" (click)="editConcert(concert)">Edit</button>
+            <button type="button" class="text-button delete" (click)="deleteConcert(concert)">Delete</button>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-state">No concerts yet. Add your first show below.</p>
+      }
+    </div>
+  </section>
+
+  <section class="admin-panel form-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">SHOW DETAILS</p>
+        <h2>{{ selectedConcertId ? 'Edit concert' : 'Add a concert' }}</h2>
+      </div>
+      @if (selectedConcertId) {
+        <button type="button" class="text-button" (click)="cancelConcertEdit()">Cancel</button>
+      }
+    </div>
+    <form #concertFormRef="ngForm" (ngSubmit)="saveConcert()">
+      <label>
+        Concert title
+        <input name="title" [(ngModel)]="concertForm.title" required minlength="2" maxlength="120" />
+      </label>
+      <label>
+        Artist
+        <input name="artist" [(ngModel)]="concertForm.artist" required maxlength="120" />
+      </label>
+      <label>
+        Genre
+        <input name="genre" [(ngModel)]="concertForm.genre" required maxlength="60" />
+      </label>
+      <label>
+        Venue
+        <input name="venue" [(ngModel)]="concertForm.venue" required maxlength="120" />
+      </label>
+      <label>
+        Date and time
+        <input type="datetime-local" name="eventDate" [(ngModel)]="concertForm.eventDate" required />
+      </label>
+      <label>
+        Ticket price
+        <input type="number" name="price" [(ngModel)]="concertForm.price" required min="0" step="0.01" />
+      </label>
+      <label class="wide">
+        Description
+        <textarea name="description" [(ngModel)]="concertForm.description" required maxlength="1000" rows="3"></textarea>
+      </label>
+      <button class="primary-button wide" type="submit" [disabled]="concertFormRef.invalid">
+        {{ selectedConcertId ? 'Save concert' : 'Add concert' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="admin-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">ATTENDEE BOOKINGS</p>
+        <h2>Reservations <span>{{ reservations.length }}</span></h2>
+      </div>
+    </div>
+    <div class="reservation-list">
+      @for (reservation of reservations; track reservation.id) {
+        <article class="reservation-row">
+          <div class="ticket-mark" aria-hidden="true">#{{ reservation.id }}</div>
+          <div class="row-copy">
+            <span class="row-meta">{{ reservation.concertTitle }} · {{ reservation.ticketType }} × {{ reservation.quantity }} · Payment: {{ reservation.paymentStatus }}</span>
+            <h3>{{ reservation.firstName }} {{ reservation.lastName }}</h3>
+            <p>{{ reservation.email }} · {{ reservation.phone }}</p>
+            @if (reservation.specialRequests) {
+              <p class="request-note">Note: {{ reservation.specialRequests }}</p>
+            }
+          </div>
+          <div class="row-actions">
+            <button type="button" class="text-button" (click)="editReservation(reservation)">Edit</button>
+            <button type="button" class="text-button delete" (click)="deleteReservation(reservation)">Delete</button>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-state">No ticket reservations yet.</p>
+      }
+    </div>
+  </section>
+
+  <section class="admin-panel form-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">BOOKING RECORD</p>
+        <h2>{{ selectedReservationId ? 'Edit reservation' : 'Add a reservation' }}</h2>
+      </div>
+      @if (selectedReservationId) {
+        <button type="button" class="text-button" (click)="cancelReservationEdit()">Cancel</button>
+      }
+    </div>
+    <form #reservationFormRef="ngForm" (ngSubmit)="saveReservation()">
+      <label class="wide">
+        Concert
+        <select name="concertId" [(ngModel)]="reservationForm.concertId" required>
+          <option [ngValue]="0" disabled>Select a concert</option>
+          @for (concert of concerts; track concert.id) {
+            <option [ngValue]="concert.id">{{ concert.title }} — {{ concert.eventDate | date: 'MMM d' }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        First name
+        <input name="firstName" [(ngModel)]="reservationForm.firstName" required minlength="2" maxlength="80"
+          pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" />
+      </label>
+      <label>
+        Last name
+        <input name="lastName" [(ngModel)]="reservationForm.lastName" required minlength="2" maxlength="80"
+          pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" />
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" [(ngModel)]="reservationForm.email" required maxlength="160" />
+      </label>
+      <label>
+        Phone
+        <input type="tel" name="phone" [(ngModel)]="reservationForm.phone" required minlength="7" maxlength="30"
+          pattern="[+]?[0-9][0-9 ().-]{6,19}" />
+      </label>
+      <label>
+        Ticket type
+        <select name="ticketType" [(ngModel)]="reservationForm.ticketType" required>
+          <option value="General">General</option>
+          <option value="VIP">VIP</option>
+        </select>
+      </label>
+      <label>
+        Quantity
+        <input type="number" name="quantity" [(ngModel)]="reservationForm.quantity" required min="1" max="10" step="1" />
+      </label>
+      <label class="wide">
+        Special requests
+        <textarea name="specialRequests" [(ngModel)]="reservationForm.specialRequests" maxlength="300" rows="2"></textarea>
+        <span class="hint">Optional · up to 300 characters</span>
+      </label>
+      <button class="primary-button wide" type="submit" [disabled]="reservationFormRef.invalid || !concerts.length">
+        {{ selectedReservationId ? 'Save reservation' : 'Add reservation' }}
+      </button>
+    </form>
+  </section>
+</main>

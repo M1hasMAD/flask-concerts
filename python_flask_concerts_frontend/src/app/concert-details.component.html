@@ -1,0 +1,134 @@
+<main class="details-page">
+  <a class="back-link" routerLink="/">← All concerts</a>
+
+  @if (loading) {
+    <p class="state-message">Loading concert details…</p>
+  } @else if (error || !concert) {
+    <p class="notice error">{{ error }}</p>
+  } @else {
+    <section class="show-hero">
+      <p class="eyebrow">{{ concert.genre }} · LIVE EVENT</p>
+      <h1>{{ concert.title }}</h1>
+      <p class="show-artist">{{ concert.artist }}</p>
+      <div class="show-facts">
+        <span>{{ concert.eventDate | date: 'EEEE, MMMM d, y · h:mm a' }}</span>
+        <span>{{ concert.venue }}</span>
+        <span>{{ concert.price | currency }} / ticket</span>
+      </div>
+    </section>
+
+    <div class="details-layout">
+      <section class="about-show">
+        <p class="eyebrow">ABOUT THE SHOW</p>
+        <h2>Make it a night to remember.</h2>
+        <p>{{ concert.description }}</p>
+        <p>Choose your ticket type and continue to secure Stripe Checkout. Your reservation is confirmed after payment.</p>
+      </section>
+
+      @if (concert.isUpcoming) {
+      <section class="booking-card">
+        <p class="eyebrow">BOOK YOUR TICKETS</p>
+        <h2>Reserve a spot</h2>
+        @if (bookingError) {
+          <p class="notice error" role="alert">{{ bookingError }}</p>
+        }
+        <form #reservationForm="ngForm" (ngSubmit)="reserve()">
+          <label>
+            Concert
+            <select name="concertId" [(ngModel)]="form.concertId" required>
+              <option [ngValue]="0" disabled>Select a concert</option>
+              @for (item of concerts; track item.id) {
+                <option [ngValue]="item.id">{{ item.title }} — {{ item.eventDate | date: 'MMM d' }}</option>
+              }
+            </select>
+          </label>
+          <div class="form-row">
+            <label>
+              First name
+              <input name="firstName" [(ngModel)]="form.firstName" required minlength="2" maxlength="80"
+                pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" />
+            </label>
+            <label>
+              Last name
+              <input name="lastName" [(ngModel)]="form.lastName" required minlength="2" maxlength="80"
+                pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" />
+            </label>
+          </div>
+          <label>
+            Email
+            <input type="email" name="email" [(ngModel)]="form.email" required maxlength="160" />
+          </label>
+          <label>
+            Phone
+            <input type="tel" name="phone" [(ngModel)]="form.phone" required minlength="7" maxlength="30"
+              pattern="[+]?[0-9][0-9 ().-]{6,19}" />
+          </label>
+          <div class="form-row">
+            <label>
+              Ticket type
+              <select name="ticketType" [(ngModel)]="form.ticketType" required>
+                <option value="General">General · {{ concert.price | currency }}</option>
+                <option value="VIP">VIP · {{ concert.price * 1.75 | currency }}</option>
+              </select>
+            </label>
+            <label>
+              Quantity
+              <input type="number" name="quantity" [(ngModel)]="form.quantity" required min="1" max="10" step="1" />
+            </label>
+          </div>
+          <label>
+            Special requests
+            <textarea name="specialRequests" [(ngModel)]="form.specialRequests" maxlength="300" rows="3"></textarea>
+            <span class="hint">Optional · up to 300 characters</span>
+          </label>
+          <p class="booking-total">Total: <strong>{{ estimatedTotal | currency }}</strong></p>
+          <button type="submit" [disabled]="reservationForm.invalid || checkoutLoading">
+            {{ checkoutLoading ? 'Opening secure checkout…' : 'Pay with Stripe' }}
+          </button>
+        </form>
+      </section>
+      } @else {
+        <p class="notice error">This concert has already taken place. Ticket reservations are closed.</p>
+      }
+    </div>
+
+    <section class="comments-card" aria-labelledby="comments-heading">
+      <p class="eyebrow">JOIN THE CONVERSATION</p>
+      <h2 id="comments-heading">Comments</h2>
+      @if (commentError) {
+        <p class="notice error" role="alert">{{ commentError }}</p>
+      }
+      @if (commentSuccess) {
+        <p class="notice success" role="status">{{ commentSuccess }}</p>
+      }
+      <form class="comment-form" #commentFormRef="ngForm" (ngSubmit)="addComment()">
+        <label>
+          Your name
+          <input name="displayName" [(ngModel)]="commentForm.displayName" required maxlength="80" />
+        </label>
+        <label>
+          Comment
+          <textarea name="content" [(ngModel)]="commentForm.content" required maxlength="500" rows="3"></textarea>
+        </label>
+        <button type="submit" [disabled]="commentFormRef.invalid">Post comment</button>
+      </form>
+      @if (commentsLoading) {
+        <p class="state-message">Loading comments…</p>
+      } @else {
+        <div class="comment-list">
+          @for (comment of comments; track comment.id) {
+            <article class="comment">
+              <div>
+                <strong>{{ comment.displayName }}</strong>
+                <time>{{ comment.createdAt | date: 'MMM d, y · h:mm a' }}</time>
+              </div>
+              <p>{{ comment.content }}</p>
+            </article>
+          } @empty {
+            <p class="state-message">No comments yet. Start the conversation.</p>
+          }
+        </div>
+      }
+    </section>
+  }
+</main>

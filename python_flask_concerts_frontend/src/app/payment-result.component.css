@@ -1,0 +1,6 @@
+.result-page { display: grid; min-height: 65vh; place-items: center; padding: 2rem 1.5rem; color: #211f2c; }
+.result-card { width: min(100%, 620px); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #e8e4ef; border-radius: 12px; background: #fff; text-align: center; }
+.eyebrow { color: #6b5b90; font-size: .75rem; font-weight: 700; letter-spacing: .13em; }
+.result-card h1 { margin: .4rem 0 .8rem; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.result-card p:not(.eyebrow) { color: #615d70; line-height: 1.6; }
+.result-card a { display: inline-block; margin-top: 1rem; color: #7450c8; font-weight: 700; }

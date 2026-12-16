@@ -1,0 +1,12 @@
+.reservations-page { max-width: 900px; min-height: 70vh; margin: 0 auto; padding: 2rem 1.5rem 4rem; color: #211f2c; }
+.back-link { display: inline-block; margin-bottom: 1.5rem; color: #7450c8; text-decoration: none; }
+.page-heading h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+.page-heading > p:last-child { color: #615d70; }
+.eyebrow, .row-meta { color: #6b5b90; font-size: .76rem; font-weight: 700; letter-spacing: .08em; }
+.reservation-list { margin-top: 1rem; border-top: 1px solid #efedf2; }
+.reservation-row { display: flex; align-items: center; gap: .9rem; padding: 1rem 0; border-bottom: 1px solid #efedf2; }
+.ticket-mark { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 8px; background: #f0e9fa; color: #7450c8; font-size: .85rem; font-weight: 700; }
+.reservation-copy h2 { margin: .3rem 0; font-size: 1rem; }
+.reservation-copy p { margin: .2rem 0; color: #615d70; font-size: .85rem; }
+.state-message, .empty-state { padding: 2rem 0; color: #615d70; }
+.notice.error { padding: .8rem; border-radius: 6px; background: #fff0ec; color: #a12622; }

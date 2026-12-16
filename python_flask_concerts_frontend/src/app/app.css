@@ -1,0 +1,36 @@
+:host { display: block; min-height: 100vh; }
+
+.site-header {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+  padding: 1rem 1.5rem;
+  background: #171522;
+  color: #fffaf3;
+}
+
+.wordmark {
+  color: #fffaf3;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; }
+.site-header nav a { color: #fffaf3; font-size: .9rem; text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+
+.site-footer {
+  padding: 1.5rem;
+  background: #171522;
+  color: #fffaf3;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .site-header { gap: .65rem; }
+  .site-header nav { gap: .5rem 1rem; }
+}

@@ -1,0 +1,41 @@
+.admin-page { max-width: 1080px; min-height: 70vh; margin: 0 auto; padding: 2rem 1.5rem 4rem; color: #211f2c; }
+.page-heading { margin-bottom: 1.6rem; }
+.eyebrow { margin: 0 0 .45rem; color: #6b5b90; font-size: .75rem; font-weight: 700; letter-spacing: .13em; }
+.page-heading h1 { margin: 0 0 .45rem; font-size: clamp(2rem, 5vw, 3rem); }
+.page-heading > p:last-child { color: #615d70; }
+.admin-panel { margin-bottom: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #e8e4ef; border-radius: 10px; background: #fff; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.panel-heading h2 { margin: 0; font-size: 1.4rem; }
+.panel-heading h2 span { display: inline-grid; min-width: 1.5rem; height: 1.5rem; place-items: center; margin-left: .3rem; border-radius: 50%; background: #f0e9fa; color: #6b5b90; font-size: .8rem; }
+.concert-row, .reservation-row { display: flex; align-items: center; gap: .9rem; padding: .9rem 0; border-top: 1px solid #efedf2; }
+.event-mark, .ticket-mark { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 8px; background: #f0e9fa; color: #7450c8; font-size: 1.4rem; }
+.ticket-mark { font-size: .85rem; font-weight: 700; }
+.row-copy { flex: 1; min-width: 0; }
+.row-meta { color: #6b5b90; font-size: .76rem; font-weight: 700; }
+.row-copy h3 { margin: .2rem 0; font-size: 1rem; }
+.row-copy p { margin: 0; color: #615d70; font-size: .82rem; }
+.row-copy .request-note { margin-top: .3rem; color: #858091; }
+.row-actions { display: flex; gap: .7rem; }
+.text-button { padding: .25rem; border: 0; background: none; color: #7450c8; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.row-actions a { text-decoration: none; }
+.text-button:hover { text-decoration: underline; }
+.text-button.delete { color: #a12622; }
+.empty-state { padding: .8rem 0; color: #615d70; }
+.form-panel form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.form-panel label { display: grid; align-content: start; gap: .35rem; color: #383544; font-size: .85rem; font-weight: 700; }
+.form-panel input, .form-panel select, .form-panel textarea { width: 100%; min-height: 2.65rem; padding: .65rem .7rem; border: 1px solid #dcd8e4; border-radius: 6px; background: #fff; color: #211f2c; font: inherit; font-weight: 400; }
+.form-panel textarea { resize: vertical; }
+.wide { grid-column: 1 / -1; }
+.hint { color: #858091; font-size: .75rem; font-weight: 400; }
+.primary-button { min-height: 2.85rem; border: 0; border-radius: 6px; background: #7450c8; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.primary-button:disabled { cursor: not-allowed; opacity: .5; }
+.notice { padding: .75rem 1rem; border-radius: 6px; }
+.notice.success { background: #eaf5ec; color: #315d39; }
+.notice.error { background: #fff0ec; color: #a12622; }
+
+@media (max-width: 650px) {
+  .form-panel form { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  .concert-row, .reservation-row { flex-wrap: wrap; }
+  .row-actions { width: 100%; margin-left: 58px; }
+}

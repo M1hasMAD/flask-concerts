@@ -1,0 +1,31 @@
+<main class="reservations-page">
+  <a class="back-link" routerLink="/admin/concerts">← Back to concert management</a>
+  @if (loading) {
+    <p class="state-message">Loading reservations…</p>
+  } @else if (error || !concert) {
+    <p class="notice error" role="alert">{{ error }}</p>
+  } @else {
+    <header class="page-heading">
+      <p class="eyebrow">ATTENDEE BOOKINGS</p>
+      <h1>Reservations</h1>
+      <p>{{ concert.title }} · {{ reservations.length }} booking(s)</p>
+    </header>
+    <section class="reservation-list">
+      @for (reservation of reservations; track reservation.id) {
+        <article class="reservation-row">
+          <div class="ticket-mark">#{{ reservation.id }}</div>
+          <div class="reservation-copy">
+            <span class="row-meta">{{ reservation.ticketType }} × {{ reservation.quantity }} · Payment: {{ reservation.paymentStatus }}</span>
+            <h2>{{ reservation.firstName }} {{ reservation.lastName }}</h2>
+            <p>{{ reservation.email }} · {{ reservation.phone }}</p>
+            @if (reservation.specialRequests) {
+              <p>Note: {{ reservation.specialRequests }}</p>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-state">No reservations for this concert yet.</p>
+      }
+    </section>
+  }
+</main>

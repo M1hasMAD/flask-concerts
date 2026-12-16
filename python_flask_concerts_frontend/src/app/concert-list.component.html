@@ -1,0 +1,81 @@
+<main class="concerts-page">
+  <section class="concert-hero">
+    <p class="eyebrow">LIVE MUSIC · UNFORGETTABLE NIGHTS</p>
+    <h1>Find your next<br /><span>favorite night.</span></h1>
+    <p>Discover live shows, choose your seats, and make a night of it.</p>
+    <a class="hero-button" href="#concerts">Explore concerts</a>
+  </section>
+
+  <section class="concert-list" id="concerts">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">UPCOMING SHOWS</p>
+        <h2>On stage soon</h2>
+      </div>
+      <span class="show-count">{{ totalConcerts }} shows</span>
+    </div>
+
+    <label class="search-field">
+      <span>Search concerts</span>
+      <input
+        type="search"
+        [ngModel]="searchTerm"
+        (ngModelChange)="updateSearch($event)"
+        placeholder="Artist, concert, genre, or venue"
+      />
+    </label>
+
+    @if (likeError) {
+      <p class="state-message error" role="alert">{{ likeError }}</p>
+    }
+
+    @if (loading && !concerts.length) {
+      <p class="state-message">Finding the next great show…</p>
+    } @else if (error && !concerts.length) {
+      <p class="state-message error">{{ error }}</p>
+    } @else if (!concerts.length) {
+      <p class="state-message">
+        {{ searchTerm ? 'No concerts match your search.' : 'No concerts are listed yet. Check back soon.' }}
+      </p>
+    } @else {
+      <div class="concert-grid">
+        @for (concert of concerts; track concert.id; let index = $index) {
+          <article class="concert-card">
+            <div class="concert-art" [class]="index % 2 ? 'concert-art violet' : 'concert-art coral'">
+              <span class="art-label">{{ concert.genre }}</span>
+              <span class="art-number">{{ (index + 1).toString().padStart(2, '0') }}</span>
+              <span class="art-note" aria-hidden="true">♫</span>
+            </div>
+            <div class="concert-copy">
+              <p class="concert-date">{{ concert.eventDate | date: 'EEE, MMM d · h:mm a' }}</p>
+              <h3>{{ concert.title }}</h3>
+              <p class="artist">{{ concert.artist }}</p>
+              <p class="venue">{{ concert.venue }}</p>
+              <button
+                type="button"
+                class="like-button"
+                [class.liked]="concert.liked"
+                [disabled]="isLikePending(concert.id)"
+                [attr.aria-pressed]="concert.liked"
+                (click)="toggleLike(concert)"
+              >
+                {{ concert.liked ? '♥ Liked' : '♡ Like' }} · {{ concert.likesCount ?? 0 }}
+              </button>
+              <div class="card-bottom">
+                <strong>{{ concert.price | currency }} <span>from</span></strong>
+                <a [routerLink]="['/concerts', concert.id]">Tickets <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+    @if (error && concerts.length) {
+      <p class="state-message error" role="alert">{{ error }}</p>
+    }
+    @if (loadingMore) {
+      <p class="state-message" aria-live="polite">Loading more concerts…</p>
+    }
+    <div #loadMoreSentinel class="scroll-sentinel" aria-hidden="true"></div>
+  </section>
+</main>
