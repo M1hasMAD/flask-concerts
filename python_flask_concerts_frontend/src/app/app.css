@@ -19,9 +19,28 @@
   text-decoration: none;
 }
 
-.site-header nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; }
-.site-header nav a { color: #fffaf3; font-size: .9rem; text-decoration: none; }
+.site-header nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; }
+.site-header nav a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  box-sizing: border-box;
+  color: #fffaf3;
+  font-size: .9rem;
+  text-decoration: none;
+}
 .site-header nav a:hover { text-decoration: underline; }
+.site-header nav .admin-link {
+  padding: 0 .85rem;
+  border: 1px solid #a68ae2;
+  border-radius: 6px;
+  background: #7450c8;
+  font-weight: 700;
+}
+.site-header nav .admin-link:hover {
+  background: #845fd8;
+  text-decoration: none;
+}
 
 .site-footer {
   padding: 1.5rem;
